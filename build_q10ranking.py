@@ -278,14 +278,16 @@ def main():
     current_year = now_jst.year
 
     ranking_list, counted_tournaments = calculate_rankings_and_tournaments(history_data, current_year)
-output_ranking = {
-"updated_at": now_jst.strftime("%Y-%m-%d %H:%M"),
-"target_year": current_year,
-"ranking": ranking_list,
-"tournaments": counted_tournaments
-}
-with open(RANKING_FILE, "w", encoding="utf-8") as f:
-json.dump(output_ranking, f, ensure_ascii=False, indent=2)
-print(f"完了: 選手 {len(ranking_list)}名 / 集計大会 {len(counted_tournaments)}件 を {RANKING_FILE} に保存しました。")
-if name == "main":
-main()
+    output_ranking = {
+        "updated_at": now_jst.strftime("%Y-%m-%d %H:%M"),
+        "target_year": current_year,
+        "ranking": ranking_list
+    }
+
+    with open(RANKING_FILE, "w", encoding="utf-8") as f:
+        json.dump(output_ranking, f, ensure_ascii=False, indent=2)
+
+    print(f"完了: {current_year}年の選手ランキング（{len(ranking_list)}名）を {RANKING_FILE} に保存しました。")
+
+if __name__ == "__main__":
+    main()
