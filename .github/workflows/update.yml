@@ -1,9 +1,9 @@
 name: Update Kyudo Taikai Data
 
 on:
-  schedule:
+  # schedule:
     # 毎日 UTC 21:00（日本時間の朝 6:00）に自動実行
-    - cron: '0 21 * * *'
+  #  - cron: '0 21 * * *'
   # GitHubの画面から手動でも「今すぐ実行」できるようにする設定
   workflow_dispatch:
 
@@ -28,7 +28,9 @@ jobs:
       - name: 大会データの自動収集・AI解析を実行
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python fetch_taikai.py
+        run: 
+          python fetch_taikai.py
+          python build_q10ranking.py
 
       - name: 更新された data.json を自動保存
         run: |
