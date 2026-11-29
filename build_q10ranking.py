@@ -8,13 +8,16 @@ from pypdf import PdfReader
 from google import genai
 from google.genai import types
 
-# ==========================================
-# 1. 設定・ポイントテーブル
-# ==========================================
+# 1. 設定・ポイントテーブル（関東追加）
 TARGET_URLS = [
     {"url": "https://kyudo.jp", "default_scale": "national"},
-    # 都道府県連盟のURLを追加（default_scale は "prefectural" を指定）
-    # {"url": "https://kyudo-tokyo.jp", "default_scale": "prefectural"},
+    {"url": "https://ibaraki-kyudo.jp", "default_scale": "prefectural"},
+    {"url": "https://tochigi-kyudo.com", "default_scale": "prefectural"},
+    {"url": "https://gunma-kyudo.jp", "default_scale": "prefectural"},
+    {"url": "https://saikyuren.jp", "default_scale": "prefectural"},
+    {"url": "http://kyudo-chiba.jp", "default_scale": "prefectural"},
+    {"url": "https://kyudo.tokyo", "default_scale": "prefectural"},
+    {"url": "https://yamanashi-kyudo.jp", "default_scale": "prefectural"},
 ]
 
 POINTS_NATIONAL = {1: 200, 2: 140, 3: 100, 4: 80, 5: 60, 6: 50, 7: 40, 8: 30, 9: 20, 10: 10}
@@ -24,20 +27,29 @@ HISTORY_FILE = "results_history.json"
 RANKING_FILE = "ranking.json"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 
-# ==========================================
-# 2. PDF収集・テキスト抽出
-# ==========================================
+# 2. PDF収集・テキスト抽出（今年分フィルター付き）
+def is_old_year_pdf(label, url, current_year):
+    """過去年度のPDFならTrueを返してスキップする"""
+    target = f"{label} {url}".lower()
+    reiwa = current_year - 2018  # 2026年 -> 令和8年
+    # 過去3年分の西暦・和暦が含まれていたら除外
+    for y in range(current_year - 3, current_year):
+        r = y - 2018
+        if any(k in target for k in [str(y), f"令和{r}", f"r{r}", f"r0{r}"]):
+            return True
+    return False
+
 def get_link_label(a_tag):
-    """aタグ内のテキストと画像alt属性を結合して取得する"""
     text = a_tag.get_text(strip=True)
     alts = " ".join(img.get("alt", "") for img in a_tag.find_all("img"))
     return f"{text} {alts}".strip()
 
 def find_result_pdfs(base_url):
-    """ページから「結果」「成績」を含む大会PDFのURLを抽出する（審査会は除外）"""
     pdf_urls = set()
     keywords = ["結果", "成績", "入賞", "記録"]
     exclude_words = ["審査", "chuoshinsa", "shinsa"]
+    jst = datetime.timezone(datetime.timedelta(hours=9))
+    current_year = datetime.datetime.now(jst).year
 
     try:
         res = requests.get(base_url, headers=HEADERS, timeout=15)
@@ -47,8 +59,9 @@ def find_result_pdfs(base_url):
             label = get_link_label(a)
             full_url = requests.compat.urljoin(base_url, a["href"])
 
-            # 審査会関連は除外
             if any(ex in label or ex in full_url.lower() for ex in exclude_words):
+                continue
+            if is_old_year_pdf(label, full_url, current_year):
                 continue
 
             if any(kw in label for kw in keywords):
@@ -64,6 +77,8 @@ def find_result_pdfs(base_url):
                             sub_label = get_link_label(sub_a)
                             if any(ex in sub_label or ex in sub_url.lower() for ex in exclude_words):
                                 continue
+                            if is_old_year_pdf(sub_label, sub_url, current_year):
+                                continue
                             if sub_url.lower().endswith(".pdf") and (
                                 any(kw in sub_label for kw in keywords) or "result" in sub_url.lower()
                             ):
@@ -75,7 +90,6 @@ def find_result_pdfs(base_url):
     return list(pdf_urls)
 
 def extract_text_from_pdf(pdf_url):
-    """PDFを一時ダウンロードしテキストを抽出する"""
     temp_pdf = "temp_result.pdf"
     try:
         res = requests.get(pdf_url, headers=HEADERS, timeout=20)
