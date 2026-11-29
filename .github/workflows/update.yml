@@ -28,7 +28,7 @@ jobs:
       - name: 大会データの自動収集・AI解析を実行
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: 
+        run: |
           python fetch_taikai.py
           python build_q10ranking.py
 
