@@ -31,9 +31,40 @@ HEADERS = {"User-Agent": "Mozilla/5.0"}
 def is_old_year_pdf(label, url, current_year):
     """過去年度のPDFならTrueを返してスキップする"""
     target = f"{label} {url}".lower()
-    reiwa = current_year - 2018  # 2026年 -> 令和8年
-    # 過去3年分の西暦・和暦が含まれていたら除外
-    for y in range(current_year - 3, current_year):
+    reiwa = current_year - 2018  # 2026年 -> 令和8年import os
+import json
+import time
+import datetime
+import requests
+from bs4 import BeautifulSoup
+from pypdf import PdfReader
+from google import genai
+from google.genai import types
+
+# 1. 設定・ポイントテーブル（確認済みの関東公式URL）
+TARGET_URLS = [
+    {"url": "https://kyudo.jp", "default_scale": "national"},
+    {"url": "http://www.kyudo-ibaraki.jp/", "default_scale": "prefectural"},     # 茨城県弓道連盟
+    {"url": "https://www.kyudo-tochigi.jp/", "default_scale": "prefectural"},    # 栃木県弓道連盟
+    {"url": "https://gunkyuren.com/", "default_scale": "prefectural"},           # 群馬県弓道連盟
+    {"url": "https://www.saikyuren.jp/", "default_scale": "prefectural"},        # 埼玉県弓道連盟
+    {"url": "http://kyudo-chiba.jp/", "default_scale": "prefectural"},           # 千葉県弓道連盟
+    {"url": "https://kyudo.tokyo", "default_scale": "prefectural"},             # 東京都弓道連盟
+    {"url": "http://kyudo-yamanashi.com/", "default_scale": "prefectural"},      # 山梨県弓道連盟
+]
+
+POINTS_NATIONAL = {1: 200, 2: 140, 3: 100, 4: 80, 5: 60, 6: 50, 7: 40, 8: 30, 9: 20, 10: 10}
+POINTS_PREFECTURAL = {1: 100, 2: 70, 3: 50, 4: 40, 5: 30, 6: 25, 7: 20, 8: 15, 9: 10, 10: 5}
+
+HISTORY_FILE = "results_history.json"
+RANKING_FILE = "ranking.json"
+HEADERS = {"User-Agent": "Mozilla/5.0"}
+
+# 2. PDF収集・テキスト抽出（2020年〜前年までの古いPDFをすべてスキップ）
+def is_old_year_pdf(label, url, current_year):
+    """過去年度のPDFならTrueを返してスキップする"""
+    target = f"{label} {url}".lower()
+    for y in range(2020, current_year):
         r = y - 2018
         if any(k in target for k in [str(y), f"令和{r}", f"r{r}", f"r0{r}"]):
             return True
