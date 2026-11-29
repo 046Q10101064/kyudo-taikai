@@ -34,9 +34,11 @@ def get_link_label(a_tag):
     return f"{text} {alts}".strip()
 
 def find_result_pdfs(base_url):
-    """ページから「結果」「成績」を含むPDFのURLを抽出する（1階層下の詳細ページも探索）"""
+    """ページから「結果」「成績」を含む大会PDFのURLを抽出する（審査会は除外）"""
     pdf_urls = set()
     keywords = ["結果", "成績", "入賞", "記録"]
+    exclude_words = ["審査", "chuoshinsa", "shinsa"]
+
     try:
         res = requests.get(base_url, headers=HEADERS, timeout=15)
         res.encoding = res.apparent_encoding
@@ -44,11 +46,15 @@ def find_result_pdfs(base_url):
         for a in soup.find_all("a", href=True):
             label = get_link_label(a)
             full_url = requests.compat.urljoin(base_url, a["href"])
+
+            # 審査会関連は除外
+            if any(ex in label or ex in full_url.lower() for ex in exclude_words):
+                continue
+
             if any(kw in label for kw in keywords):
                 if full_url.lower().endswith(".pdf"):
                     pdf_urls.add(full_url)
                 elif full_url.startswith("http") and full_url != base_url:
-                    # 詳細ページ（HTML）だった場合、その中のPDFも探す
                     try:
                         sub_res = requests.get(full_url, headers=HEADERS, timeout=15)
                         sub_res.encoding = sub_res.apparent_encoding
@@ -56,6 +62,8 @@ def find_result_pdfs(base_url):
                         for sub_a in sub_soup.find_all("a", href=True):
                             sub_url = requests.compat.urljoin(full_url, sub_a["href"])
                             sub_label = get_link_label(sub_a)
+                            if any(ex in sub_label or ex in sub_url.lower() for ex in exclude_words):
+                                continue
                             if sub_url.lower().endswith(".pdf") and (
                                 any(kw in sub_label for kw in keywords) or "result" in sub_url.lower()
                             ):
@@ -65,6 +73,24 @@ def find_result_pdfs(base_url):
     except Exception as e:
         print(f"一覧取得エラー ({base_url}): {e}")
     return list(pdf_urls)
+
+def extract_text_from_pdf(pdf_url):
+    """PDFを一時ダウンロードしテキストを抽出する"""
+    temp_pdf = "temp_result.pdf"
+    try:
+        res = requests.get(pdf_url, headers=HEADERS, timeout=20)
+        res.raise_for_status()
+        with open(temp_pdf, "wb") as f:
+            f.write(res.content)
+        reader = PdfReader(temp_pdf)
+        text = "".join([page.extract_text() or "" for page in reader.pages])
+        return text[:15000]
+    except Exception as e:
+        print(f"PDF読み込みエラー ({pdf_url}): {e}")
+        return ""
+    finally:
+        if os.path.exists(temp_pdf):
+            os.remove(temp_pdf)
 # ==========================================
 # 3. Gemini APIによる入賞者・大会情報の構造化
 # ==========================================
