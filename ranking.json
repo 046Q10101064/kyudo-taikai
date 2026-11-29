@@ -1,6 +1,504 @@
 {
-  "updated_at": "2026-11-29 11:39",
+  "updated_at": "2026-11-29 12:00",
   "target_year": 2026,
-  "ranking": [],
-  "tournaments": []
+  "ranking": [
+    {
+      "player_name": "畠山陽平",
+      "affiliation": "新潟",
+      "total_points": 200,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "有段者の部",
+          "rank": 1,
+          "points": 200
+        }
+      ],
+      "ranking": 1
+    },
+    {
+      "player_name": "小松﨑勇佑",
+      "affiliation": "東京",
+      "total_points": 200,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "称号者の部",
+          "rank": 1,
+          "points": 200
+        }
+      ],
+      "ranking": 2
+    },
+    {
+      "player_name": "橋本隆志",
+      "affiliation": "鹿児島",
+      "total_points": 200,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第77回全日本弓道遠的選手権大会",
+          "date": "2026-10-24",
+          "division": "男子の部",
+          "rank": 1,
+          "points": 200
+        }
+      ],
+      "ranking": 3
+    },
+    {
+      "player_name": "小島弓佳",
+      "affiliation": "長野",
+      "total_points": 200,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第77回全日本弓道遠的選手権大会",
+          "date": "2026-10-24",
+          "division": "女子の部",
+          "rank": 1,
+          "points": 200
+        }
+      ],
+      "ranking": 4
+    },
+    {
+      "player_name": "斎藤豊浩",
+      "affiliation": "静岡",
+      "total_points": 140,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "有段者の部",
+          "rank": 2,
+          "points": 140
+        }
+      ],
+      "ranking": 5
+    },
+    {
+      "player_name": "大庭聡志",
+      "affiliation": "神奈川",
+      "total_points": 140,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "称号者の部",
+          "rank": 2,
+          "points": 140
+        }
+      ],
+      "ranking": 6
+    },
+    {
+      "player_name": "大石幸司",
+      "affiliation": "鳥取",
+      "total_points": 140,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第77回全日本弓道遠的選手権大会",
+          "date": "2026-10-24",
+          "division": "男子の部",
+          "rank": 2,
+          "points": 140
+        }
+      ],
+      "ranking": 7
+    },
+    {
+      "player_name": "原田和",
+      "affiliation": "愛媛",
+      "total_points": 140,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第77回全日本弓道遠的選手権大会",
+          "date": "2026-10-24",
+          "division": "女子の部",
+          "rank": 2,
+          "points": 140
+        }
+      ],
+      "ranking": 8
+    },
+    {
+      "player_name": "水野亜希子",
+      "affiliation": "千葉",
+      "total_points": 100,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "有段者の部",
+          "rank": 3,
+          "points": 100
+        }
+      ],
+      "ranking": 9
+    },
+    {
+      "player_name": "上岡優子",
+      "affiliation": "愛知",
+      "total_points": 100,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "称号者の部",
+          "rank": 3,
+          "points": 100
+        }
+      ],
+      "ranking": 10
+    },
+    {
+      "player_name": "貝谷佑一",
+      "affiliation": "千葉",
+      "total_points": 100,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第77回全日本弓道遠的選手権大会",
+          "date": "2026-10-24",
+          "division": "男子の部",
+          "rank": 3,
+          "points": 100
+        }
+      ],
+      "ranking": 11
+    },
+    {
+      "player_name": "大森絵鈴",
+      "affiliation": "茨城",
+      "total_points": 100,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第77回全日本弓道遠的選手権大会",
+          "date": "2026-10-24",
+          "division": "女子の部",
+          "rank": 3,
+          "points": 100
+        }
+      ],
+      "ranking": 12
+    },
+    {
+      "player_name": "柴崎光亮",
+      "affiliation": "東京",
+      "total_points": 80,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "有段者の部",
+          "rank": 4,
+          "points": 80
+        }
+      ],
+      "ranking": 13
+    },
+    {
+      "player_name": "会田公一",
+      "affiliation": "神奈川",
+      "total_points": 80,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "称号者の部",
+          "rank": 4,
+          "points": 80
+        }
+      ],
+      "ranking": 14
+    },
+    {
+      "player_name": "竹平和生",
+      "affiliation": "鹿児島",
+      "total_points": 80,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第77回全日本弓道遠的選手権大会",
+          "date": "2026-10-24",
+          "division": "男子の部",
+          "rank": 4,
+          "points": 80
+        }
+      ],
+      "ranking": 15
+    },
+    {
+      "player_name": "熊井萌",
+      "affiliation": "宮城",
+      "total_points": 80,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第77回全日本弓道遠的選手権大会",
+          "date": "2026-10-24",
+          "division": "女子の部",
+          "rank": 4,
+          "points": 80
+        }
+      ],
+      "ranking": 16
+    },
+    {
+      "player_name": "土井正幸",
+      "affiliation": "埼玉",
+      "total_points": 60,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "有段者の部",
+          "rank": 5,
+          "points": 60
+        }
+      ],
+      "ranking": 17
+    },
+    {
+      "player_name": "渡邊幸弘",
+      "affiliation": "東京",
+      "total_points": 60,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "称号者の部",
+          "rank": 5,
+          "points": 60
+        }
+      ],
+      "ranking": 18
+    },
+    {
+      "player_name": "長崎裕史",
+      "affiliation": "新潟",
+      "total_points": 60,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第77回全日本弓道遠的選手権大会",
+          "date": "2026-10-24",
+          "division": "男子の部",
+          "rank": 5,
+          "points": 60
+        }
+      ],
+      "ranking": 19
+    },
+    {
+      "player_name": "白井洋子",
+      "affiliation": "千葉",
+      "total_points": 60,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第77回全日本弓道遠的選手権大会",
+          "date": "2026-10-24",
+          "division": "女子の部",
+          "rank": 5,
+          "points": 60
+        }
+      ],
+      "ranking": 20
+    },
+    {
+      "player_name": "山村慧",
+      "affiliation": "東京",
+      "total_points": 50,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "有段者の部",
+          "rank": 6,
+          "points": 50
+        }
+      ],
+      "ranking": 21
+    },
+    {
+      "player_name": "加藤智子",
+      "affiliation": "東京",
+      "total_points": 50,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "称号者の部",
+          "rank": 6,
+          "points": 50
+        }
+      ],
+      "ranking": 22
+    },
+    {
+      "player_name": "坂本滉桜",
+      "affiliation": "埼玉",
+      "total_points": 40,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "有段者の部",
+          "rank": 7,
+          "points": 40
+        }
+      ],
+      "ranking": 23
+    },
+    {
+      "player_name": "平澤好美",
+      "affiliation": "茨城",
+      "total_points": 40,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "称号者の部",
+          "rank": 7,
+          "points": 40
+        }
+      ],
+      "ranking": 24
+    },
+    {
+      "player_name": "江原拓未",
+      "affiliation": "茨城",
+      "total_points": 30,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "有段者の部",
+          "rank": 8,
+          "points": 30
+        }
+      ],
+      "ranking": 25
+    },
+    {
+      "player_name": "池田浩次",
+      "affiliation": "埼玉",
+      "total_points": 30,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "称号者の部",
+          "rank": 8,
+          "points": 30
+        }
+      ],
+      "ranking": 26
+    },
+    {
+      "player_name": "植田美穂",
+      "affiliation": "神奈川",
+      "total_points": 20,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "有段者の部",
+          "rank": 9,
+          "points": 20
+        }
+      ],
+      "ranking": 27
+    },
+    {
+      "player_name": "加藤真佐美",
+      "affiliation": "茨城",
+      "total_points": 20,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "称号者の部",
+          "rank": 9,
+          "points": 20
+        }
+      ],
+      "ranking": 28
+    },
+    {
+      "player_name": "加茂隆大",
+      "affiliation": "東京",
+      "total_points": 10,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "有段者の部",
+          "rank": 10,
+          "points": 10
+        }
+      ],
+      "ranking": 29
+    },
+    {
+      "player_name": "原愛汰",
+      "affiliation": "千葉",
+      "total_points": 10,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+          "date": "2026-11-03",
+          "division": "称号者の部",
+          "rank": 10,
+          "points": 10
+        }
+      ],
+      "ranking": 30
+    }
+  ],
+  "tournaments": [
+    {
+      "date": "2026-10-24",
+      "date_display": "2026年10月24日",
+      "location": "全日本弓道連盟中央道場",
+      "tournament_name": "第77回全日本弓道遠的選手権大会",
+      "scale": "全国",
+      "url": "https://kyudo.jp/pdf/schedule/taikai/20261023_result.pdf"
+    },
+    {
+      "date": "2026-11-03",
+      "date_display": "2026年11月3日",
+      "location": "明治神宮",
+      "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
+      "scale": "全国",
+      "url": "https://kyudo.jp/pdf/schedule/taikai/20261103_result.pdf"
+    }
+  ]
 }
