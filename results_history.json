@@ -210,5 +210,102 @@
       }
     ],
     "url": "https://kyudo.jp/pdf/schedule/taikai/20261023_result.pdf"
+  },
+  "https://saikyuren.jp/img/nenrin_saitama_2026_qualifying_2nd.pdf": {
+    "tournament_name": "ねんりんピック彩の国さいたま2026 弓道交流大会",
+    "year": 2026,
+    "date": "2026-01-01",
+    "date_display": "2026年",
+    "location": "埼玉県",
+    "scale": "national",
+    "results": [],
+    "url": "https://saikyuren.jp/img/nenrin_saitama_2026_qualifying_2nd.pdf"
+  },
+  "https://saikyuren.jp/img/nenrin_saitama_2026_qualifying_1st.pdf": {
+    "tournament_name": "ねんりんピック彩の国さいたま2026 弓道交流大会",
+    "year": 2026,
+    "date": "2026-01-01",
+    "date_display": "2026年",
+    "location": "埼玉県",
+    "scale": "national",
+    "results": [],
+    "url": "https://saikyuren.jp/img/nenrin_saitama_2026_qualifying_1st.pdf"
+  },
+  "http://kyudo-chiba.jp/kokutai/2021kokutai-senshu.pdf": {
+    "tournament_name": "成年国体選手最終選考会",
+    "year": 2021,
+    "date": "2021-04-18",
+    "date_display": "2021年4月18日",
+    "location": "千葉県弓道場",
+    "scale": "prefectural",
+    "results": [
+      {
+        "division": "成年男子",
+        "rank": 1,
+        "player_name": "大川征人",
+        "affiliation": "印旛"
+      },
+      {
+        "division": "成年男子",
+        "rank": 1,
+        "player_name": "木川寿眞",
+        "affiliation": "匝瑳"
+      },
+      {
+        "division": "成年男子",
+        "rank": 1,
+        "player_name": "山崎太成",
+        "affiliation": "市川"
+      },
+      {
+        "division": "成年女子",
+        "rank": 1,
+        "player_name": "金田由紀",
+        "affiliation": "印旛"
+      },
+      {
+        "division": "成年女子",
+        "rank": 1,
+        "player_name": "内山知美",
+        "affiliation": "印旛"
+      },
+      {
+        "division": "成年女子",
+        "rank": 1,
+        "player_name": "須田優美",
+        "affiliation": "印旛"
+      }
+    ],
+    "url": "http://kyudo-chiba.jp/kokutai/2021kokutai-senshu.pdf"
+  },
+  "http://kyudo-chiba.jp/kokutai/20210724kokutaiblock2.pdf": {
+    "tournament_name": "第76回国民体育大会関東ブロック大会弓道競技",
+    "year": 2021,
+    "date": "2021-07-24",
+    "date_display": "2021年7月24日",
+    "location": "ユウケイ武道弓道場（栃木県）",
+    "scale": "prefectural",
+    "results": [],
+    "url": "http://kyudo-chiba.jp/kokutai/20210724kokutaiblock2.pdf"
+  },
+  "http://kyudo-chiba.jp/kokutai/2022kokutai-senshushonen.pdf": {
+    "tournament_name": "少年国体最終選考会",
+    "year": 2022,
+    "date": "2022-05-14",
+    "date_display": "2022年5月14日",
+    "location": "千葉県弓道場",
+    "scale": "prefectural",
+    "results": [],
+    "url": "http://kyudo-chiba.jp/kokutai/2022kokutai-senshushonen.pdf"
+  },
+  "http://kyudo-chiba.jp/kokutai/2022kokutai-senshu.pdf": {
+    "tournament_name": "成年国体選手最終選考会",
+    "year": 2022,
+    "date": "2022-04-17",
+    "date_display": "2022年4月17日",
+    "location": "千葉県弓道場",
+    "scale": "prefectural",
+    "results": [],
+    "url": "http://kyudo-chiba.jp/kokutai/2022kokutai-senshu.pdf"
   }
 }
