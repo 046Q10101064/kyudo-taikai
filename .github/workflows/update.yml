@@ -25,6 +25,9 @@ jobs:
       - name: 必要なライブラリのインストール
         run: pip install -r requirements.txt
 
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4 google-genai pypdf
+
       - name: 大会データの自動収集・AI解析を実行
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
