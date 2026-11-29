@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29 12:00",
+  "updated_at": "2026-11-29 12:17",
   "target_year": 2026,
   "ranking": [
     {
@@ -481,24 +481,6 @@
         }
       ],
       "ranking": 30
-    }
-  ],
-  "tournaments": [
-    {
-      "date": "2026-10-24",
-      "date_display": "2026年10月24日",
-      "location": "全日本弓道連盟中央道場",
-      "tournament_name": "第77回全日本弓道遠的選手権大会",
-      "scale": "全国",
-      "url": "https://kyudo.jp/pdf/schedule/taikai/20261023_result.pdf"
-    },
-    {
-      "date": "2026-11-03",
-      "date_display": "2026年11月3日",
-      "location": "明治神宮",
-      "tournament_name": "第１５１回明治神宮奉納全国弓道大会",
-      "scale": "全国",
-      "url": "https://kyudo.jp/pdf/schedule/taikai/20261103_result.pdf"
     }
   ]
 }
