@@ -91,11 +91,12 @@ def extract_text_from_pdf(pdf_url):
     finally:
         if os.path.exists(temp_pdf):
             os.remove(temp_pdf)
+
 # ==========================================
 # 3. Gemini APIによる入賞者・大会情報の構造化
 # ==========================================
 def parse_results_with_gemini(client, pdf_text, pdf_url, default_scale):
-    """PDFテキストから大会情報（日時・場所・大会名）と入賞者（1〜10位）を抽出する"""
+    """PDFテキストから大会情報（日時・場所・大会名）と入賞者（1〜10位）を抽出する（リトライ機能付き）"""
     prompt = f"""
 あなたは弓道大会の結果データを整理するアシスタントです。
 以下のテキストは弓道大会の「結果PDF」から抽出したものです。
@@ -110,7 +111,7 @@ def parse_results_with_gemini(client, pdf_text, pdf_url, default_scale):
 - 大会場所（location）は会場名や都道府県名を記載してください（不明な場合は「記載なし」）。
 - 大会規模（scale）は、全日本選手権・明治神宮奉納・国スポ・全国選抜などの全国規模なら "national"、それ以外の地方・都道府県大会なら "{default_scale}" としてください。
 - 開催年（year）は西暦4桁の整数で出力してください（和暦の場合は西暦に変換。例: 令和8年 -> 2026）。
-- 結果PDFではない場合は、results を空配列 [] にしてください。
+- 結果PDFではない場合や個人戦の結果がない場合は、results を空配列 [] にしてください。
 
 【出力JSONフォーマット】
 {{
@@ -133,7 +134,6 @@ def parse_results_with_gemini(client, pdf_text, pdf_url, default_scale):
 【抽出対象のテキスト】
 {pdf_text}
 """
-    # 安定した gemini-3.5-flash-lite を優先し、混雑時は予備モデルに切り替えながら最大3回試行
     models_to_try = ["gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash"]
 
     for attempt, model_name in enumerate(models_to_try, start=1):
@@ -150,7 +150,7 @@ def parse_results_with_gemini(client, pdf_text, pdf_url, default_scale):
         except Exception as e:
             print(f"    AI解析エラー (試行 {attempt}): {e}")
             if attempt < len(models_to_try):
-                time.sleep(5)  # 5秒待機して再試行
+                time.sleep(5)
 
     return None
 
@@ -178,7 +178,6 @@ def calculate_rankings_and_tournaments(history_data, target_year):
         t_location = item.get("location", "記載なし")
         t_url = item.get("url", "")
 
-        # 集計対象となった大会を一覧リストに追加（日時・場所・大会名）
         counted_tournaments.append({
             "date": t_date,
             "date_display": t_date_disp,
@@ -216,7 +215,6 @@ def calculate_rankings_and_tournaments(history_data, target_year):
                 "points": pts
             })
 
-    # 各選手のベスト5大会を抽出して合計点を計算
     ranking_list = []
     for p_data in player_records.values():
         sorted_recs = sorted(p_data["records"], key=lambda x: x["points"], reverse=True)
@@ -231,12 +229,10 @@ def calculate_rankings_and_tournaments(history_data, target_year):
             "best5_details": best5
         })
 
-    # ランキングをポイント順（降順）にソートして順位付与
     ranking_list.sort(key=lambda x: x["total_points"], reverse=True)
     for idx, entry in enumerate(ranking_list, start=1):
         entry["ranking"] = idx
 
-    # 集計対象大会一覧を開催日順（昇順）にソート
     counted_tournaments.sort(key=lambda x: x["date"])
 
     return ranking_list, counted_tournaments
@@ -250,14 +246,12 @@ def main():
         raise ValueError("GEMINI_API_KEY が設定されていません。")
     client = genai.Client(api_key=api_key)
 
-    # 既存の解析済み履歴を読み込み
     if os.path.exists(HISTORY_FILE):
         with open(HISTORY_FILE, "r", encoding="utf-8") as f:
             history_data = json.load(f)
     else:
         history_data = {}
 
-    # 新規PDFの探索と解析
     for site in TARGET_URLS:
         base_url = site["url"]
         default_scale = site["default_scale"]
@@ -276,28 +270,22 @@ def main():
                     history_data[pdf_url] = parsed
             time.sleep(1.0)
 
-    # 履歴ファイルの更新保存
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(history_data, f, ensure_ascii=False, indent=2)
 
-    # 現在の年（日本時間）でランキングと対象大会一覧を集計
     jst = datetime.timezone(datetime.timedelta(hours=9))
     now_jst = datetime.datetime.now(jst)
     current_year = now_jst.year
 
-    ranking_list, tournaments_list = calculate_rankings_and_tournaments(history_data, current_year)
-
-    output_ranking = {
-        "updated_at": now_jst.strftime("%Y-%m-%d %H:%M"),
-        "target_year": current_year,
-        "ranking": ranking_list,
-        "tournaments": tournaments_list  # ← ここに「日時・場所・大会名」の一覧が出力されます
-    }
-
-    with open(RANKING_FILE, "w", encoding="utf-8") as f:
-        json.dump(output_ranking, f, ensure_ascii=False, indent=2)
-
-    print(f"完了: 選手 {len(ranking_list)}名 / 集計大会 {len(tournaments_list)}件 を {RANKING_FILE} に保存しました。")
-
-if __name__ == "__main__":
-    main()
+    ranking_list, counted_tournaments = calculate_rankings_and_tournaments(history_data, current_year)
+output_ranking = {
+"updated_at": now_jst.strftime("%Y-%m-%d %H:%M"),
+"target_year": current_year,
+"ranking": ranking_list,
+"tournaments": counted_tournaments
+}
+with open(RANKING_FILE, "w", encoding="utf-8") as f:
+json.dump(output_ranking, f, ensure_ascii=False, indent=2)
+print(f"完了: 選手 {len(ranking_list)}名 / 集計大会 {len(counted_tournaments)}件 を {RANKING_FILE} に保存しました。")
+if name == "main":
+main()
