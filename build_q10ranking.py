@@ -61,14 +61,19 @@ RANKING_FILE = "ranking.json"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 
 # 2. PDF収集・テキスト抽出（2020年〜前年までの古いPDFをすべてスキップ）
-def is_old_year_pdf(label, url, current_year):
-    """過去年度のPDFならTrueを返してスキップする"""
+def is_current_year_pdf(label, url, current_year):
+    """今年の西暦または和暦が含まれている場合のみTrueを返す（それ以外はすべてスキップ）"""
     target = f"{label} {url}".lower()
-    for y in range(2020, current_year):
-        r = y - 2018
-        if any(k in target for k in [str(y), f"令和{r}", f"r{r}", f"r0{r}"]):
-            return True
-    return False
+    # 全角数字を半角に変換して判定しやすくする
+    target = target.translate(str.maketrans("０１２３４５６７８９", "0123456789"))
+    reiwa = current_year - 2018  # 2026年 -> 8
+    valid_keywords = [
+        str(current_year),      # 2026
+        f"令和{reiwa}",          # 令和8
+        f"r{reiwa}",            # r8
+        f"r0{reiwa}",           # r08
+    ]
+    return any(k in target for k in valid_keywords)
 
 def get_link_label(a_tag):
     text = a_tag.get_text(strip=True)
@@ -78,12 +83,14 @@ def get_link_label(a_tag):
 def find_result_pdfs(base_url):
     pdf_urls = set()
     keywords = ["結果", "成績", "入賞", "記録"]
-    exclude_words = ["審査", "chuoshinsa", "shinsa"]
+    exclude_words = ["審査", "chuoshinsa", "shinsa", "要項", "申込", "日程", "予定", "過去", "歴代"]
     jst = datetime.timezone(datetime.timedelta(hours=9))
     current_year = datetime.datetime.now(jst).year
+    visited_pages = 0
+    MAX_SUB_PAGES = 10
 
     try:
-        res = requests.get(base_url, headers=HEADERS, timeout=15)
+        res = requests.get(base_url, headers=HEADERS, timeout=8)
         res.encoding = res.apparent_encoding
         soup = BeautifulSoup(res.text, "html.parser")
         for a in soup.find_all("a", href=True):
@@ -92,15 +99,17 @@ def find_result_pdfs(base_url):
 
             if any(ex in label or ex in full_url.lower() for ex in exclude_words):
                 continue
-            if is_old_year_pdf(label, full_url, current_year):
-                continue
 
             if any(kw in label for kw in keywords):
+                # 直接PDFリンクの場合は「今年」の表記があるものだけ取得
                 if full_url.lower().endswith(".pdf"):
-                    pdf_urls.add(full_url)
-                elif full_url.startswith("http") and full_url != base_url:
+                    if is_current_year_pdf(label, full_url, current_year):
+                        pdf_urls.add(full_url)
+                # 詳細ページ（HTML）を1階層だけたどる
+                elif full_url.startswith("http") and full_url != base_url and visited_pages < MAX_SUB_PAGES:
+                    visited_pages += 1
                     try:
-                        sub_res = requests.get(full_url, headers=HEADERS, timeout=15)
+                        sub_res = requests.get(full_url, headers=HEADERS, timeout=8)
                         sub_res.encoding = sub_res.apparent_encoding
                         sub_soup = BeautifulSoup(sub_res.text, "html.parser")
                         for sub_a in sub_soup.find_all("a", href=True):
@@ -108,12 +117,12 @@ def find_result_pdfs(base_url):
                             sub_label = get_link_label(sub_a)
                             if any(ex in sub_label or ex in sub_url.lower() for ex in exclude_words):
                                 continue
-                            if is_old_year_pdf(sub_label, sub_url, current_year):
-                                continue
                             if sub_url.lower().endswith(".pdf") and (
                                 any(kw in sub_label for kw in keywords) or "result" in sub_url.lower()
                             ):
-                                pdf_urls.add(sub_url)
+                                # 親リンクまたは子リンクに「今年」の表記があるPDFだけ取得
+                                if is_current_year_pdf(f"{label} {sub_label}", sub_url, current_year):
+                                    pdf_urls.add(sub_url)
                     except Exception:
                         pass
     except Exception as e:
