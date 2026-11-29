@@ -133,18 +133,26 @@ def parse_results_with_gemini(client, pdf_text, pdf_url, default_scale):
 【抽出対象のテキスト】
 {pdf_text}
 """
-    try:
-        response = client.models.generate_content(
-            model="gemini-3.8-flash",
-            contents=prompt,
-            config=types.GenerateContentConfig(response_mime_type="application/json"),
-        )
-        data = json.loads(response.text)
-        data["url"] = pdf_url
-        return data
-    except Exception as e:
-        print(f"AI解析エラー ({pdf_url}): {e}")
-        return None
+    # 安定した gemini-3.5-flash-lite を優先し、混雑時は予備モデルに切り替えながら最大3回試行
+    models_to_try = ["gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash"]
+
+    for attempt, model_name in enumerate(models_to_try, start=1):
+        try:
+            print(f"    AI解析中... モデル: {model_name} (試行 {attempt}/{len(models_to_try)})")
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(response_mime_type="application/json"),
+            )
+            data = json.loads(response.text)
+            data["url"] = pdf_url
+            return data
+        except Exception as e:
+            print(f"    AI解析エラー (試行 {attempt}): {e}")
+            if attempt < len(models_to_try):
+                time.sleep(5)  # 5秒待機して再試行
+
+    return None
 
 # ==========================================
 # 4. ポイント計算・年間ベスト5集計・対象大会一覧作成
@@ -264,7 +272,7 @@ def main():
             pdf_text = extract_text_from_pdf(pdf_url)
             if pdf_text.strip():
                 parsed = parse_results_with_gemini(client, pdf_text, pdf_url, default_scale)
-                if parsed and parsed.get("results"):
+                if parsed:
                     history_data[pdf_url] = parsed
             time.sleep(1.0)
 
