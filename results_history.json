@@ -307,5 +307,184 @@
     "scale": "prefectural",
     "results": [],
     "url": "http://kyudo-chiba.jp/kokutai/2022kokutai-senshu.pdf"
+  },
+  "https://www.kyudo-tochigi.jp/Contents/files/3033/令和8年度支部対抗弓道大会結果（PDF）.pdf": {
+    "tournament_name": "令和8年度支部対抗弓道大会",
+    "year": 2026,
+    "date": "2026-11-01",
+    "date_display": "2026年11月1日",
+    "location": "記載なし",
+    "scale": "prefectural",
+    "results": [],
+    "url": "https://www.kyudo-tochigi.jp/Contents/files/3033/令和8年度支部対抗弓道大会結果（PDF）.pdf"
+  },
+  "https://gunkyuren.com/wp/wp-content/uploads/taikaiPDF/reiwa8taikai/20261004_jyosi.pdf": {
+    "tournament_name": "令和8年度 女子部後期大会",
+    "year": 2026,
+    "date": "2026-10-04",
+    "date_display": "2026年10月4日",
+    "location": "ALSOKぐんま武道館弓道場",
+    "scale": "prefectural",
+    "results": [
+      {
+        "division": "弐段以下の部",
+        "rank": 1,
+        "player_name": "石坂唯",
+        "affiliation": "吾妻"
+      },
+      {
+        "division": "弐段以下の部",
+        "rank": 2,
+        "player_name": "大澤千鶴",
+        "affiliation": "高崎"
+      },
+      {
+        "division": "弐段以下の部",
+        "rank": 3,
+        "player_name": "並木亜香里",
+        "affiliation": "高崎"
+      },
+      {
+        "division": "弐段以下の部",
+        "rank": 4,
+        "player_name": "茂木理紗",
+        "affiliation": "太田"
+      },
+      {
+        "division": "弐段以下の部",
+        "rank": 5,
+        "player_name": "小林理恵子",
+        "affiliation": "太田"
+      },
+      {
+        "division": "参段の部",
+        "rank": 1,
+        "player_name": "石原好恵",
+        "affiliation": "太田"
+      },
+      {
+        "division": "参段の部",
+        "rank": 2,
+        "player_name": "武藤真理",
+        "affiliation": "高崎"
+      },
+      {
+        "division": "参段の部",
+        "rank": 3,
+        "player_name": "宮城島真紀子",
+        "affiliation": "高崎"
+      },
+      {
+        "division": "参段の部",
+        "rank": 4,
+        "player_name": "南実恵",
+        "affiliation": "太田"
+      },
+      {
+        "division": "四・五段の部",
+        "rank": 1,
+        "player_name": "佐々木静野",
+        "affiliation": "邑楽館林"
+      },
+      {
+        "division": "四・五段の部",
+        "rank": 2,
+        "player_name": "鈴木笑香",
+        "affiliation": "富岡"
+      },
+      {
+        "division": "四・五段の部",
+        "rank": 3,
+        "player_name": "山田彩瑛",
+        "affiliation": "前橋"
+      },
+      {
+        "division": "四・五段の部",
+        "rank": 4,
+        "player_name": "佐々木桃華",
+        "affiliation": "利根沼田"
+      },
+      {
+        "division": "四・五段の部",
+        "rank": 5,
+        "player_name": "宮下亮子",
+        "affiliation": "藤岡"
+      },
+      {
+        "division": "四・五段の部",
+        "rank": 6,
+        "player_name": "福田寿恵",
+        "affiliation": "太田"
+      },
+      {
+        "division": "称号の部",
+        "rank": 1,
+        "player_name": "細谷仁美",
+        "affiliation": "甘楽"
+      },
+      {
+        "division": "称号の部",
+        "rank": 2,
+        "player_name": "原澤かおる",
+        "affiliation": "利根沼田"
+      },
+      {
+        "division": "称号の部",
+        "rank": 3,
+        "player_name": "青木敏子",
+        "affiliation": "北群馬"
+      },
+      {
+        "division": "称号の部",
+        "rank": 4,
+        "player_name": "中橋紀子",
+        "affiliation": "太田"
+      },
+      {
+        "division": "称号の部",
+        "rank": 5,
+        "player_name": "塚本京子",
+        "affiliation": "太田"
+      },
+      {
+        "division": "総合の部",
+        "rank": 1,
+        "player_name": "細谷仁美",
+        "affiliation": "甘楽"
+      },
+      {
+        "division": "総合の部",
+        "rank": 2,
+        "player_name": "佐々木静野",
+        "affiliation": "邑楽館林"
+      },
+      {
+        "division": "総合の部",
+        "rank": 3,
+        "player_name": "武藤真理",
+        "affiliation": "高崎"
+      }
+    ],
+    "url": "https://gunkyuren.com/wp/wp-content/uploads/taikaiPDF/reiwa8taikai/20261004_jyosi.pdf"
+  },
+  "https://www.saikyuren.jp/img/nenrin_saitama_2026_qualifying_1st.pdf": {
+    "tournament_name": "ねんりんピック彩の国さいたま2026 弓道交流大会",
+    "year": 2026,
+    "date": "2026-01-01",
+    "date_display": "2026年",
+    "location": "埼玉県",
+    "scale": "national",
+    "results": [],
+    "url": "https://www.saikyuren.jp/img/nenrin_saitama_2026_qualifying_1st.pdf"
+  },
+  "https://www.saikyuren.jp/img/nenrin_saitama_2026_qualifying_2nd.pdf": {
+    "tournament_name": "ねんりんピック彩の国さいたま2026 弓道交流大会",
+    "year": 2026,
+    "date": "2026-01-01",
+    "date_display": "2026年",
+    "location": "埼玉県",
+    "scale": "national",
+    "results": [],
+    "url": "https://www.saikyuren.jp/img/nenrin_saitama_2026_qualifying_2nd.pdf"
   }
 }

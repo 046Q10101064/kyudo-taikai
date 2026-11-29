@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29 12:41",
+  "updated_at": "2026-11-29 13:32",
   "target_year": 2026,
   "ranking": [
     {
@@ -67,6 +67,52 @@
       "ranking": 4
     },
     {
+      "player_name": "細谷仁美",
+      "affiliation": "甘楽",
+      "total_points": 200,
+      "counted_tournaments": 2,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "称号の部",
+          "rank": 1,
+          "points": 100
+        },
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "総合の部",
+          "rank": 1,
+          "points": 100
+        }
+      ],
+      "ranking": 5
+    },
+    {
+      "player_name": "佐々木静野",
+      "affiliation": "邑楽館林",
+      "total_points": 170,
+      "counted_tournaments": 2,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "四・五段の部",
+          "rank": 1,
+          "points": 100
+        },
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "総合の部",
+          "rank": 2,
+          "points": 70
+        }
+      ],
+      "ranking": 6
+    },
+    {
       "player_name": "斎藤豊浩",
       "affiliation": "静岡",
       "total_points": 140,
@@ -80,7 +126,7 @@
           "points": 140
         }
       ],
-      "ranking": 5
+      "ranking": 7
     },
     {
       "player_name": "大庭聡志",
@@ -96,7 +142,7 @@
           "points": 140
         }
       ],
-      "ranking": 6
+      "ranking": 8
     },
     {
       "player_name": "大石幸司",
@@ -112,7 +158,7 @@
           "points": 140
         }
       ],
-      "ranking": 7
+      "ranking": 9
     },
     {
       "player_name": "原田和",
@@ -128,7 +174,30 @@
           "points": 140
         }
       ],
-      "ranking": 8
+      "ranking": 10
+    },
+    {
+      "player_name": "武藤真理",
+      "affiliation": "高崎",
+      "total_points": 120,
+      "counted_tournaments": 2,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "参段の部",
+          "rank": 2,
+          "points": 70
+        },
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "総合の部",
+          "rank": 3,
+          "points": 50
+        }
+      ],
+      "ranking": 11
     },
     {
       "player_name": "水野亜希子",
@@ -144,7 +213,7 @@
           "points": 100
         }
       ],
-      "ranking": 9
+      "ranking": 12
     },
     {
       "player_name": "上岡優子",
@@ -160,7 +229,7 @@
           "points": 100
         }
       ],
-      "ranking": 10
+      "ranking": 13
     },
     {
       "player_name": "貝谷佑一",
@@ -176,7 +245,7 @@
           "points": 100
         }
       ],
-      "ranking": 11
+      "ranking": 14
     },
     {
       "player_name": "大森絵鈴",
@@ -192,7 +261,39 @@
           "points": 100
         }
       ],
-      "ranking": 12
+      "ranking": 15
+    },
+    {
+      "player_name": "石坂唯",
+      "affiliation": "吾妻",
+      "total_points": 100,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "弐段以下の部",
+          "rank": 1,
+          "points": 100
+        }
+      ],
+      "ranking": 16
+    },
+    {
+      "player_name": "石原好恵",
+      "affiliation": "太田",
+      "total_points": 100,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "参段の部",
+          "rank": 1,
+          "points": 100
+        }
+      ],
+      "ranking": 17
     },
     {
       "player_name": "柴崎光亮",
@@ -208,7 +309,7 @@
           "points": 80
         }
       ],
-      "ranking": 13
+      "ranking": 18
     },
     {
       "player_name": "会田公一",
@@ -224,7 +325,7 @@
           "points": 80
         }
       ],
-      "ranking": 14
+      "ranking": 19
     },
     {
       "player_name": "竹平和生",
@@ -240,7 +341,7 @@
           "points": 80
         }
       ],
-      "ranking": 15
+      "ranking": 20
     },
     {
       "player_name": "熊井萌",
@@ -256,7 +357,55 @@
           "points": 80
         }
       ],
-      "ranking": 16
+      "ranking": 21
+    },
+    {
+      "player_name": "大澤千鶴",
+      "affiliation": "高崎",
+      "total_points": 70,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "弐段以下の部",
+          "rank": 2,
+          "points": 70
+        }
+      ],
+      "ranking": 22
+    },
+    {
+      "player_name": "鈴木笑香",
+      "affiliation": "富岡",
+      "total_points": 70,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "四・五段の部",
+          "rank": 2,
+          "points": 70
+        }
+      ],
+      "ranking": 23
+    },
+    {
+      "player_name": "原澤かおる",
+      "affiliation": "利根沼田",
+      "total_points": 70,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "称号の部",
+          "rank": 2,
+          "points": 70
+        }
+      ],
+      "ranking": 24
     },
     {
       "player_name": "土井正幸",
@@ -272,7 +421,7 @@
           "points": 60
         }
       ],
-      "ranking": 17
+      "ranking": 25
     },
     {
       "player_name": "渡邊幸弘",
@@ -288,7 +437,7 @@
           "points": 60
         }
       ],
-      "ranking": 18
+      "ranking": 26
     },
     {
       "player_name": "長崎裕史",
@@ -304,7 +453,7 @@
           "points": 60
         }
       ],
-      "ranking": 19
+      "ranking": 27
     },
     {
       "player_name": "白井洋子",
@@ -320,7 +469,7 @@
           "points": 60
         }
       ],
-      "ranking": 20
+      "ranking": 28
     },
     {
       "player_name": "山村慧",
@@ -336,7 +485,7 @@
           "points": 50
         }
       ],
-      "ranking": 21
+      "ranking": 29
     },
     {
       "player_name": "加藤智子",
@@ -352,7 +501,71 @@
           "points": 50
         }
       ],
-      "ranking": 22
+      "ranking": 30
+    },
+    {
+      "player_name": "並木亜香里",
+      "affiliation": "高崎",
+      "total_points": 50,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "弐段以下の部",
+          "rank": 3,
+          "points": 50
+        }
+      ],
+      "ranking": 31
+    },
+    {
+      "player_name": "宮城島真紀子",
+      "affiliation": "高崎",
+      "total_points": 50,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "参段の部",
+          "rank": 3,
+          "points": 50
+        }
+      ],
+      "ranking": 32
+    },
+    {
+      "player_name": "山田彩瑛",
+      "affiliation": "前橋",
+      "total_points": 50,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "四・五段の部",
+          "rank": 3,
+          "points": 50
+        }
+      ],
+      "ranking": 33
+    },
+    {
+      "player_name": "青木敏子",
+      "affiliation": "北群馬",
+      "total_points": 50,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "称号の部",
+          "rank": 3,
+          "points": 50
+        }
+      ],
+      "ranking": 34
     },
     {
       "player_name": "坂本滉桜",
@@ -368,7 +581,7 @@
           "points": 40
         }
       ],
-      "ranking": 23
+      "ranking": 35
     },
     {
       "player_name": "平澤好美",
@@ -384,7 +597,71 @@
           "points": 40
         }
       ],
-      "ranking": 24
+      "ranking": 36
+    },
+    {
+      "player_name": "茂木理紗",
+      "affiliation": "太田",
+      "total_points": 40,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "弐段以下の部",
+          "rank": 4,
+          "points": 40
+        }
+      ],
+      "ranking": 37
+    },
+    {
+      "player_name": "南実恵",
+      "affiliation": "太田",
+      "total_points": 40,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "参段の部",
+          "rank": 4,
+          "points": 40
+        }
+      ],
+      "ranking": 38
+    },
+    {
+      "player_name": "佐々木桃華",
+      "affiliation": "利根沼田",
+      "total_points": 40,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "四・五段の部",
+          "rank": 4,
+          "points": 40
+        }
+      ],
+      "ranking": 39
+    },
+    {
+      "player_name": "中橋紀子",
+      "affiliation": "太田",
+      "total_points": 40,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "称号の部",
+          "rank": 4,
+          "points": 40
+        }
+      ],
+      "ranking": 40
     },
     {
       "player_name": "江原拓未",
@@ -400,7 +677,7 @@
           "points": 30
         }
       ],
-      "ranking": 25
+      "ranking": 41
     },
     {
       "player_name": "池田浩次",
@@ -416,7 +693,71 @@
           "points": 30
         }
       ],
-      "ranking": 26
+      "ranking": 42
+    },
+    {
+      "player_name": "小林理恵子",
+      "affiliation": "太田",
+      "total_points": 30,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "弐段以下の部",
+          "rank": 5,
+          "points": 30
+        }
+      ],
+      "ranking": 43
+    },
+    {
+      "player_name": "宮下亮子",
+      "affiliation": "藤岡",
+      "total_points": 30,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "四・五段の部",
+          "rank": 5,
+          "points": 30
+        }
+      ],
+      "ranking": 44
+    },
+    {
+      "player_name": "塚本京子",
+      "affiliation": "太田",
+      "total_points": 30,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "称号の部",
+          "rank": 5,
+          "points": 30
+        }
+      ],
+      "ranking": 45
+    },
+    {
+      "player_name": "福田寿恵",
+      "affiliation": "太田",
+      "total_points": 25,
+      "counted_tournaments": 1,
+      "best5_details": [
+        {
+          "tournament_name": "令和8年度 女子部後期大会",
+          "date": "2026-10-04",
+          "division": "四・五段の部",
+          "rank": 6,
+          "points": 25
+        }
+      ],
+      "ranking": 46
     },
     {
       "player_name": "植田美穂",
@@ -432,7 +773,7 @@
           "points": 20
         }
       ],
-      "ranking": 27
+      "ranking": 47
     },
     {
       "player_name": "加藤真佐美",
@@ -448,7 +789,7 @@
           "points": 20
         }
       ],
-      "ranking": 28
+      "ranking": 48
     },
     {
       "player_name": "加茂隆大",
@@ -464,7 +805,7 @@
           "points": 10
         }
       ],
-      "ranking": 29
+      "ranking": 49
     },
     {
       "player_name": "原愛汰",
@@ -480,7 +821,7 @@
           "points": 10
         }
       ],
-      "ranking": 30
+      "ranking": 50
     }
   ]
 }
